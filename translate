@@ -1,0 +1,16 @@
+add_filter( 'gettext', 'avada_wc_spanish_checkout', 20, 3 );
+function avada_wc_spanish_checkout( $translated, $original, $domain ) {
+
+    $strings = array(
+        'Billing Address' => 'Dirección de facturación',
+        'Shipping Address' => 'Dirección de envío',
+        'Review &amp; Payment' => 'Revisar y pagar',
+        'Have A Promotional Code?' => '¿Tiene un código promocional?',
+	);
+
+    if ( isset( $strings[$original] ) ) {
+        $translated = $strings[$original];
+    }
+
+    return $translated;
+}
